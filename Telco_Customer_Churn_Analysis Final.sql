@@ -27,7 +27,7 @@ CREATE TABLE telco_churn (
     Churn VARCHAR(10)
 );
 
--- Check total number of records imported
+-- Checking total number of records imported
 SELECT COUNT(*) AS total_customers FROM telco_churn;
 
 -- View first 5 rows to verify data alignment
@@ -36,7 +36,7 @@ SELECT * FROM telco_churn LIMIT 5;
 -- Phase 2:
 DESCRIBE telco_churn;
 
--- 1. Check for NULL values in key columns
+-- 1. Checking for NULL values in key columns
 SELECT 
     SUM(CASE WHEN customerID IS NULL THEN 1 ELSE 0 END) AS null_customer_id,
     SUM(CASE WHEN tenure IS NULL THEN 1 ELSE 0 END) AS null_tenure,
@@ -144,11 +144,11 @@ FROM (
 GROUP BY customer_segment
 ORDER BY churn_rate_percentage DESC;
 
--- 2. Generate final insight queries (top reasons for churn, vulnerable segments, etc.)
+-- Key Business Insights & Recommendations:
 
--- *Targeted Retention for New Customers: Since new customers in the 0-12 months tenure group and the Silver segment exhibit the highest churn rates, the company should introduce special onboarding discounts, proactive customer support, and welcome offers during their initial months.
+-- 1. Targeted Retention for New Customers: Since new customers in the 0-12 months tenure group and the Silver segment exhibit the highest churn rates, the company should introduce special onboarding discounts, proactive customer support, and welcome offers during their initial months.
 
--- **Promote Long-Term Contracts: Month-to-month contracts show a significantly high churn rate (42.71%). Therefore, the company should incentivize customers to shift toward One-year or Two-year contracts through bundled discounts and special offers.
+-- 2. Promote Long-Term Contracts: Month-to-month contracts show a significantly high churn rate (42.71%). Therefore, the company should incentivize customers to shift toward One-year or Two-year contracts through bundled discounts and special offers.
 
--- ***VIP Care for Platinum Segment: Platinum High-Value customers generate the highest revenue for the company and maintain a lower churn rate (17.85%). To retain them, the company should offer exclusive loyalty rewards, special perks, and dedicated account management.
+-- 3. VIP Care for Platinum Segment: Platinum High-Value customers generate the highest revenue for the company and maintain a lower churn rate (17.85%). To retain them, the company should offer exclusive loyalty rewards, special perks, and dedicated account management.
 
